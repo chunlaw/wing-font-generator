@@ -521,6 +521,10 @@ jobs:
     needs: [probe-font-cache, build-fonts]
     if: needs.probe-font-cache.outputs.cache-hit != 'true'
     runs-on: ubuntu-latest
+    # actions: write — to delete the per-font artifacts once collected.
+    permissions:
+      contents: read
+      actions: write
     steps:
       - name: Download all font artifacts
         uses: actions/download-artifact@v4
@@ -550,6 +554,16 @@ jobs:
         with:
           path: fonts
           key: ${{ needs.probe-font-cache.outputs.key }}
+      - name: Delete per-font artifacts
+        # With 100+ font-* artifacts in the run, deploy-pages failed to find
+        # "github-pages" (Dec 2026, 113 fonts). The fonts now live in the
+        # cache, so drop the per-font artifacts before the deploy job.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            -q '.artifacts[] | select(.name | startswith("font-")) | .id' \
+            | xargs -r -I{} gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/{}"
 
   # ── Build the React app ─────────────────────────────────────────────
   # Waits for the fonts: og-images.mjs (in `yarn prerender`) draws each
