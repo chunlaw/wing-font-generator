@@ -77,6 +77,14 @@ const TEOCHEW_SOURCES: Source[] = [
   },
 ];
 
+const JYUTDICT_SOURCES: Source[] = [
+  {
+    name: "泛粵大典 Jyutdict — JyutdictOpenData",
+    url: "https://github.com/JyutdictEB/JyutdictOpenData",
+    descKey: "ack.jyutdict.opendata",
+  },
+];
+
 // Every input TTF Wing Font's pipeline can use, with its upstream and
 // a one-line role-and-license note. All 15 fonts are SIL OFL 1.1 —
 // we say so in each description rather than relying on a footer note
@@ -307,6 +315,13 @@ const Acknowledgements = () => {
         title={t("ack.teochew.title")}
         body={t("ack.teochew.body")}
         sources={TEOCHEW_SOURCES}
+      />
+
+      {/* Yue dialects — 泛粵大典 open tables (CC BY-SA 4.0) */}
+      <CreditSection
+        title={t("ack.jyutdict.title")}
+        body={t("ack.jyutdict.body")}
+        sources={JYUTDICT_SOURCES}
       />
 
       {/* Fonts — preamble explains every entry below is OFL-1.1; the

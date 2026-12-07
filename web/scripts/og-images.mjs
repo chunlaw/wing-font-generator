@@ -62,6 +62,7 @@ const OG_SAMPLES = {
   cantonese: "般若波羅蜜多",
   taiwanese: "愛拚才會贏",
   teochew: "自己人，有事好參詳",
+  yuedialects: "一方水土一方音",
   "mandarin-tw": "君子不立危牆之下",
   "mandarin-cn": "天行健，君子以自强不息",
   japanese: "精力善用　自他共榮",

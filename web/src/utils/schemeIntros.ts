@@ -6,6 +6,7 @@
  * "TaigiTailoTaipak" fall back to "YueJyutping" / "TaigiTailo". A font
  * with no matching key just shows the generated summary.
  */
+import { isJyutdictFont } from "./jyutdict";
 const SOUND_SPELLING = {
   zh: "空耳注音用學習者已經識嘅文字，大致拼出廣東話讀音，等未學粵拼嘅人第一日就可以開口讀。佢係過渡工具，唔係用嚟取代粵拼。",
   en: "This sound-spelling writes Cantonese pronunciation approximately in a script the learner already reads, so someone who hasn't learned Jyutping yet can read aloud from day one. It is a bridge, not a replacement for Jyutping.",
@@ -141,12 +142,19 @@ const SCHEME_JA: Record<string, string> = {
   Kana: "台湾語仮名", Pengim: "潮拼", PUJ: "潮州白話字", Furigana: "ふりがな",
 };
 
+// Every 泛粵大典 location font shares one intro (names are per place, not per scheme).
+const JYUTDICT_INTRO = {
+  zh: "呢隻字體嘅讀音嚟自泛粵大典開放字表（CC BY-SA 4.0），用擴展粵拼標示當地讀音；聲調數字跟該地嘅聲調對照表，唔一定同廣州話一樣。字表只係逐字，多音字預設用字表第一個讀音，其他讀音可以用 DIY 改。",
+  en: "Readings come from the Jyutdict (泛粵大典) open character tables (CC BY-SA 4.0), written in Extended Jyutping for this location. Tone numbers follow the location's own tone chart, not necessarily Guangzhou's. The tables are per character, so a polyphonic character defaults to its first listed reading; use DIY annotations for the others.",
+  ja: "読みは泛粵大典（Jyutdict）のオープン字表（CC BY-SA 4.0）に基づき、その土地の発音を拡張粤拼で示します。声調番号は各地点の声調表に従い、広州とは限りません。字表は一字ごとのため、多音字は最初に載っている読みが既定になり、ほかの読みは DIY 注音で選べます。",
+};
+
 export function schemeIntro(fontName: string, lang: "zh" | "en" | "ja"): string | undefined {
   const key = schemeKey(fontName);
   const match = Object.keys(SCHEME_INTROS)
     .filter((k) => key.startsWith(k))
     .sort((a, b) => b.length - a.length)[0];
-  if (!match) return undefined;
+  if (!match) return isJyutdictFont(fontName) ? JYUTDICT_INTRO[lang] : undefined;
   if (lang === "ja") return SCHEME_INTROS_JA[match] ?? SCHEME_INTROS[match].en;
   return SCHEME_INTROS[match][lang];
 }

@@ -96,6 +96,11 @@ export const JA: Record<TranslationKey, string> = {
     "潮州語の文字・語の読み辞書（teochew_scrape.json、潮州話拼音方案）— トップページの例文「家己个歌，家己唱；家己个字，家己揀。」の出典でもあります。",
   "ack.teochew.parsetc":
     "潮州語ローマ字のパーサー兼変換ツール — 潮拼の読みを Tie-lo、白話字、Dieghv、Gaginang、Sinwenz に変換します。",
+  "ack.jyutdict.title": "粵語方言 — 読みのデータ",
+  "ack.jyutdict.body":
+    "粵語方言フォント（台山・江門・南寧・湛江など 31 地点）の読みは、泛粵大典（Jyutdict）のオープン字表に基づきます。各字表の作者の許諾のもと **CC BY-SA 4.0** で公開されており、そこから変換したマッピングも同じライセンスで共有しています。地点ごとの字表作者と版は [NOTES.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/jyutdict/NOTES.md) をご覧ください。",
+  "ack.jyutdict.opendata":
+    "泛粵大典オープン字表（JyutdictOpenData）、拡張粤拼と IPA。CC BY-SA 4.0。",
   "ack.fonts.title": "フォント",
   "ack.fonts.body":
     "Wing Font が同梱する TTF はすべて SIL Open Font License 1.1（OFL-1.1）でライセンスされています。OFL の正式な本文と、各フォントの著作権表示および予約フォント名は、wing-font-hub リポジトリの LICENSES/ フォルダにまとめてあります。以下は役割別の一覧です。",

@@ -103,6 +103,7 @@ function mappingDirFor(key: string): string {
     ["canto", "cantonese/"],
     ["taigi", "taiwanese/"],
     ["teochew", "teochew/"],
+    ["jyutdict", "jyutdict/"],
     ["mandarin", "mandarin/"],
     ["japanese", "japanese/"],
     ["thai", "thai/"],

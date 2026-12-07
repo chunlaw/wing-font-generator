@@ -1,0 +1,42 @@
+name: Sync Jyutdict tables
+
+# Pulls the 泛粵大典 open character tables (JyutdictOpenData, CC BY-SA 4.0)
+# and regenerates python/mappings/jyutdict/. Commits only when the data
+# changed, then dispatches deploy-pages.yml (a push made with
+# GITHUB_TOKEN does not trigger other workflows on its own).
+# A new upstream location fails gen_jyutdict.py on purpose: it needs a
+# slug, a jyutdict.ts entry and a matrix line added by hand.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate mappings
+        run: |
+          git clone --depth 1 https://github.com/JyutdictEB/JyutdictOpenData /tmp/jod
+          python python/mappings/jyutdict/gen_jyutdict.py /tmp/jod
+          python python/mappings/validate_mappings.py python/mappings/jyutdict/*.csv
+      - name: Commit and redeploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add python/mappings/jyutdict
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          rev=$(git -C /tmp/jod rev-parse --short HEAD)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Sync Jyutdict open tables (JyutdictOpenData@$rev)"
+          git push
+          gh workflow run deploy-pages.yml --ref "${GITHUB_REF_NAME}"

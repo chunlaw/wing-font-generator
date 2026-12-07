@@ -17,6 +17,8 @@
  * have a notion of "which dialect am I" — it rotates through the
  * full pool.
  */
+import { JYUTDICT_PLACES, jyutdictWords } from "./jyutdict";
+
 export const TEMPLATES_BY_DIALECT: Record<string, string[]> = {
   cantonese: [
     "勒到呼吸困難才知變扯線木偶",
@@ -236,6 +238,10 @@ export const TEMPLATES_BY_DIALECT: Record<string, string[]> = {
  * a dialect filter to apply.
  */
 export const TEMPLATES: string[] = Object.values(TEMPLATES_BY_DIALECT).flat();
+
+// Yue dialect fonts (泛粵大典) reuse the Cantonese pool — same 漢字, read
+// the local way. Set after TEMPLATES so the flat pool has no duplicates.
+TEMPLATES_BY_DIALECT.yuedialects = TEMPLATES_BY_DIALECT.cantonese;
 
 export interface FontOption {
   name: string;
@@ -922,6 +928,31 @@ export const AVAILABLE_FONTS: FontSet = {
         source: `url(${import.meta.env.VITE_FONT_URL}/WingHandHeroPengim.woff2) format('woff2')`,
       },
     },
+  },
+  // Yue (粵語) dialects — one font per location of the 泛粵大典 open
+  // character tables (CC BY-SA 4.0), 擴展粵拼 readings on the Wing Sans
+  // pairing (Noto Sans HK + condensed Noto Sans). Matrix entries in
+  // deploy-pages.yml; place list in jyutdict.ts.
+  yuedialects: {
+    lang: {
+      zh: "粵語方言",
+      en: "Yue dialects",
+      ja: "粵語方言",
+    },
+    fonts: Object.fromEntries(
+      JYUTDICT_PLACES.map(({ slug, zh }) => {
+        const name = `WingSansYue${slug}`;
+        return [
+          name,
+          {
+            displayName: `Wing Sans Yue ${jyutdictWords(slug)}`,
+            note: `${zh}・泛粵大典`,
+            name,
+            source: `url(${import.meta.env.VITE_FONT_URL}/${name}.woff2) format('woff2')`,
+          },
+        ];
+      }),
+    ),
   },
   // Mandarin (普通話 / 國語) — showcased in BOTH regional standards so a
   // reader can compare the cross-strait reading differences:

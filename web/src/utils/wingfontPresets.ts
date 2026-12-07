@@ -20,6 +20,7 @@
  * and proliferating translation keys for every dropdown row would
  * be more noise than value.
  */
+import { JYUTDICT_PLACES, jyutdictKebab, jyutdictWords } from "./jyutdict";
 
 export interface BuiltInPreset {
   /** Stable identifier used as <Select value> and as the "current
@@ -757,6 +758,18 @@ export const BUILT_IN_MAPPINGS: BuiltInPreset[] = [
     filename: "japanese-onkun.csv",
     group: "日本語 (Japanese)",
   },
+  // 粵語方言 — 泛粵大典 open character tables (CC BY-SA 4.0), one per
+  // location, 擴展粵拼 readings. See python/mappings/jyutdict/NOTES.md.
+  ...JYUTDICT_PLACES.map(({ slug, zh }) => {
+    const file = `jyutdict-${jyutdictKebab(slug)}.csv`;
+    return {
+      key: file.replace(/\.csv$/, ""),
+      label: `${zh} (${jyutdictWords(slug)}, 泛粵大典)`,
+      url: `/wingfont/mappings/${file}`,
+      filename: file,
+      group: "粵語方言 (Yue dialects, 泛粵大典)",
+    };
+  }),
 ];
 
 // ---------- Defaults (first item of each list) ---------------------
