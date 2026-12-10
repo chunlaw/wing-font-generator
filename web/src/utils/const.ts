@@ -330,9 +330,9 @@ export type FontSet = Record<
 export const AVAILABLE_FONTS: FontSet = {
   cantonese: {
     lang: {
-      zh: "廣東話",
-      en: "Cantonese",
-      ja: "広東語",
+      zh: "廣東話（香港）",
+      en: "Cantonese (Hong Kong)",
+      ja: "広東語（香港）",
     },
     // The Cantonese showcase default is the FIRST entry below
     // (loadPickedFontsWithFreshUrls picks the first non-pending
@@ -935,9 +935,9 @@ export const AVAILABLE_FONTS: FontSet = {
   // deploy-pages.yml; place list in jyutdict.ts.
   yuedialects: {
     lang: {
-      zh: "粵語方言",
-      en: "Yue dialects",
-      ja: "粵語方言",
+      zh: "粵語（各地）",
+      en: "Yue (regional)",
+      ja: "粵語（各地）",
     },
     fonts: Object.fromEntries(
       JYUTDICT_PLACES.map(({ slug, zh }) => {

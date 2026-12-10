@@ -492,9 +492,9 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
       "潮州話漢字／詞語讀音字庫（teochew_scrape.json，廣東拼音），亦係首頁「家己个歌，家己唱；家己个字，家己揀。」示範句嘅出處。",
     "ack.teochew.parsetc":
       "潮州話拼音解析及轉換工具，將廣東拼音讀音轉成潮羅、白話字、潮語、家己儂拼音、新文字等方案。",
-    "ack.jyutdict.title": "粵語方言　字音資料",
+    "ack.jyutdict.title": "粵語（各地）　字音資料",
     "ack.jyutdict.body":
-      "各地粵語方言字體（台山、江門、南寧、湛江等 31 個地點）嘅讀音源自泛粵大典開放字表，由各地字表作者授權以 **CC BY-SA 4.0** 開放；由佢轉換出嚟嘅 mapping 亦以相同協議分享。各地字表作者同版本見 [NOTES.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/jyutdict/NOTES.md)。",
+      "各地粵語字體（台山、江門、南寧、湛江等 31 個地點）嘅讀音源自泛粵大典開放字表，由各地字表作者授權以 **CC BY-SA 4.0** 開放；由佢轉換出嚟嘅 mapping 亦以相同協議分享。各地字表作者同版本見 [NOTES.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/jyutdict/NOTES.md)。",
     "ack.jyutdict.opendata":
       "泛粵大典開放字表（JyutdictOpenData），擴展粵拼同國際音標。CC BY-SA 4.0。",
     "ack.fonts.title": "字體",
@@ -953,9 +953,9 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
       "The Teochew character / word reading dictionary (teochew_scrape.json, Geng'dang Pêng'im) — also the source of the home-page sample line 「家己个歌，家己唱；家己个字，家己揀。」.",
     "ack.teochew.parsetc":
       "Teochew romanization parser and converter — turns the Peng'im readings into Tie-lo, Pe̍h-ūe-jī, Dieghv, Gaginang and Sinwenz.",
-    "ack.jyutdict.title": "Yue dialects — reading data",
+    "ack.jyutdict.title": "Yue (regional) — reading data",
     "ack.jyutdict.body":
-      "The Yue dialect fonts (31 locations, including Taishan, Jiangmen, Nanning and Zhanjiang) take their readings from the Jyutdict (泛粵大典) open character tables, released under **CC BY-SA 4.0** with each table author's permission; the mappings converted from them are shared under the same licence. Table authors and versions per location: [NOTES.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/jyutdict/NOTES.md).",
+      "The regional Yue fonts (31 locations, including Taishan, Jiangmen, Nanning and Zhanjiang) take their readings from the Jyutdict (泛粵大典) open character tables, released under **CC BY-SA 4.0** with each table author's permission; the mappings converted from them are shared under the same licence. Table authors and versions per location: [NOTES.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/jyutdict/NOTES.md).",
     "ack.jyutdict.opendata":
       "Jyutdict open character tables (JyutdictOpenData), in Extended Jyutping and IPA. CC BY-SA 4.0.",
     "ack.fonts.title": "Fonts",
