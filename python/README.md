@@ -78,6 +78,7 @@ python/
 │   ├── mark_input_handler.py   #   Typed full-width input → DIY mark ligatures
 │   ├── mark_strip_handler.py   #   GDEF mark tagging (+ legacy strip builders)
 │   ├── check_cmap_reachability.py # Sanity check: every glyph reachable
+│   ├── hangul_rr_handler.py    #   --hangul-rr: Korean Revised Romanization rules + font
 │   ├── csv_parser.py           #   Mapping CSV parser + WORD_SCRIPTS registry
 │   └── utils.py                #   cmap lookup + GSUB feature registration helper
 ├── wing-font.py                # Shim: `python wing-font.py …` == `wing-font …`
@@ -85,6 +86,7 @@ python/
 ├── mappings/                   # CSVs that map char → romanization (data only; not in the wheel)
 ├── diy-mappings/               # `*.diy-annotation.csv` inventories for --diy-annotations
 ├── examples/hero/              # 8-character end-to-end example with tiny fonts
+├── examples/hangul/            # --hangul-rr example (76 Hangul syllables)
 ├── input_fonts/                # Source TTFs (Chiron, NotoSerif, NotoSansTC, …)
 │                               #   — populated by `python init_fonts.py`
 ├── init_fonts.py               # Fetch every source TTF the CI build needs
@@ -216,11 +218,11 @@ on a value visually before committing to a CLI invocation.
 | `-i` | `--base-font-file` | required | TTF whose glyphs become the bottom of each annotated glyph |
 | `-a` | `--anno-font-file` | required | TTF supplying the romanization letterforms |
 | `-o` | `--output-prefix` | required | Output basename; `.ttf` and `.woff2` are appended |
-| `-m` | `--mapping` | required | CSV mapping characters/words to romanizations |
+| `-m` | `--mapping` | required (not with `--hangul-rr`) | CSV mapping characters/words to romanizations |
 | `-f` | `--family-name` | source name | Overwrites `name` table family entries |
-| `-bs` | `--base-scale` | `0.75` | How much to shrink the base character (vertical room for anno) |
-| `-as` | `--anno-scale` | `0.25` | How much to shrink the annotation glyphs, as a fraction of the output em. UPM-independent: the same value renders at the same visual size regardless of the annotation font's unitsPerEm (so e.g. NotoSerif at 2048 UPM and Huninn at 1024 no longer need different numbers). |
-| `-y` | `--upper_y_offset_ratio` | `0.8` | Where to put the annotation (fraction of em) |
+| `-bs` | `--base-scale` | `0.75` (`0.80` with `--hangul-rr`) | How much to shrink the base character (vertical room for anno) |
+| `-as` | `--anno-scale` | `0.25` (`0.40` with `--hangul-rr`) | How much to shrink the annotation glyphs, as a fraction of the output em. UPM-independent: the same value renders at the same visual size regardless of the annotation font's unitsPerEm (so e.g. NotoSerif at 2048 UPM and Huninn at 1024 no longer need different numbers). |
+| `-y` | `--upper_y_offset_ratio` | `0.8` (auto with `--hangul-rr`) | Where to put the annotation (fraction of em) |
 | `-v` | `--invert` | off | Legacy invert: lift the base, park the annotation at y=0. Prefer `--anno-below` for new CJK builds. For word-unit scripts it flips the annotation *above* the word |
 | | `--anno-below` | off | Annotation below the baseline (descent auto-extended); base stays on the baseline. Wins over `-v` |
 | | `--cell-width` | auto | Full-width advance as a multiple of the base advance. Auto widens just enough that the longest single-syllable reading keeps a 0.05 em gap; `1.0` keeps the base width |
@@ -232,6 +234,8 @@ on a value visually before committing to a CLI invocation.
 | | `--no-woff2` | off | Write only the `.ttf`; skips the WOFF2 compression (about a minute for a CJK font) |
 | | `--trigger-char` | `丅` (U+4E05) | Override-trigger character for the IME-friendly variant selection path (`<base><trigger><numeral>`). Pass an empty string to disable the trigger+numeral path while keeping the digit-suffix path (`<base><number>`, e.g. `行1` … `行11`) intact. |
 | | `--out-ascent` | `auto` | Output font's clipping ascent (`hhea.ascent` + `OS/2.usWinAscent`, font units, UPM=1000). `auto` widens it just enough to fit the tallest composed glyph, so apps that strictly honour `winAscent` (Word, Pages, Keynote, Canva) don't truncate tall annotations (Urdu Nastaliq, Thai marks, Hangul jamo on low-ascent bases like Xiaolai 880u). Pass an integer to pin an exact value (disables auto-fit, e.g. `1300` for Xiaolai + Urdu), or `off` to keep the base font's ascent. `sTypoAscender` is never changed. See [above](#tall-annotations-on-low-ascent-bases----out-ascent-auto-by-default). |
+| | `--hangul-rr` | off | Korean: Hangul base with context-aware Revised Romanization above each syllable, generated from rules (no `-m`). See [Korean](#korean-hangul--revised-romanization----hangul-rr) |
+| | `--hangul-rr-color` | off | With `--hangul-rr`: draw the letters a sound change rewrote in an accent colour (COLR layer) |
 | | `--font-version` | base version + Wing Font tag | Font's own version, `X.YYY` (e.g. `1.000`): sets nameID 5 to `Version 1.000`, `head.fontRevision` and the version part of nameID 3 |
 | | `--keep-base-names` | off | Skip the name-table rewrite below; keep the base font's copyright, vendor and license records |
 | | `--copyright-line` / `--vendor-id` / `--postscript-name` / `--trademark` / `--manufacturer` / `--designer` / `--vendor-url` / `--designer-url` | Wing Font values | Override one name record; see [Name table](#name-table-google-fonts-ready-by-default) |
@@ -454,6 +458,62 @@ To wire a new mapping into the production batch build, add a line to
 the `build-fonts` matrix in
 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml),
 modelled on the existing entries, then push.
+
+---
+
+## Korean (Hangul) — Revised Romanization — `--hangul-rr`
+
+```sh
+wing-font --hangul-rr \
+  -i input_fonts/NotoSansKR-VariableFont_wght.ttf \
+  -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' \
+  -o outputs/WingSansHangulRR -f "Wing Sans Hangul RR"
+```
+
+Every Hangul syllable gets its Revised Romanization (RR, 2000 standard)
+above it, as it's pronounced in context. There is no mapping CSV: RR is
+regular phonology, and almost every sound change depends only on the final
+consonant of one syllable and the initial of the next, so the readings come
+from ~100 pair rules in `hangul_rr_handler.py`:
+
+| Rule | Example | Labels |
+| --- | --- | --- |
+| Liaison | 한국어 | han · gu · geo |
+| Nasalization | 국물, 합니다 | gung · mul, ham · ni · da |
+| ㄹ assimilation | 신라, 독립 | sil · la, dong · nip |
+| ㅎ aspiration | 좋고 | jo · ko |
+| Palatalization | 같이, 굳히다 | ga · chi, gu · chi · da |
+
+`--hangul-rr-color` adds a COLR layer that draws exactly the rewritten
+letters (the "ng" and "n" in dong · nim) in an accent colour. It is off by
+default; apps without colour-font support show plain text either way.
+
+**How it differs from the CJK pipeline.** Readings are not baked into one
+composite per character+reading: context-aware RR would need 56,280 such
+glyphs (each syllable × its reachable initial and final variants) plus the
+11,172 outlines, over the 65,535 `maxp` cap. Instead each syllable keeps its
+own (scaled) outline and `ccmp` appends a zero-advance label glyph drawn
+centred above it:
+
+1. **decompose**: `uniXXXX → uniXXXX I V [F]` (invisible jamo markers)
+2. **boundary**: chain-context rules rewrite the F / I markers at each
+   final+initial boundary (only pieces that change are substituted)
+3. **label**: ligatures `I V [F] →` one of ~3,400 label glyphs; 3-piece
+   ligatures sit in their own lookup that runs first
+
+So IVS / DIY manual corrections don't apply in this mode. The base font's own
+GSUB/GPOS are dropped (precomposed syllables need none), which is why this
+path can compile its rules with feaLib. A full build is ~20 s; output ~790 KB
+WOFF2 with colour.
+
+**Limits.** A font can't see word boundaries or the lexicon: ㄴ-insertion in
+compounds (학여울 shows ha · gyeo · ul, RR hangnyeoul), lexical exceptions
+(신문로, RR sinmunno) and RR's personal-name exception aren't applied.
+`tests/test_hangul_rr.py` checks 36 official RR examples, documents those
+limits, and compares the shaped labels with the reference rules.
+
+Wrap Korean at spaces (`word-break: keep-all` on the web): a line break
+between two syllables of a word also breaks the sound change across it.
 
 ---
 

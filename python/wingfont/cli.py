@@ -1149,6 +1149,72 @@ def _format_cli_invocation(
     return " ".join(parts)
 
 
+def _main_hangul_rr(base_font_file, anno_font_file, output_prefix, *,
+                    new_family_name, base_scale, anno_scale,
+                    upper_y_offset_ratio, skip_woff, base_axis_location,
+                    anno_axis_location, out_ascent, release_names,
+                    keep_base_names, font_version, color):
+    """`--hangul-rr` build: Hangul with context-aware RR labels.
+
+    Composition and GSUB live in hangul_rr_handler; this wrapper applies the
+    same naming, provenance, ascent and save steps as main()."""
+    from .hangul_rr_handler import build_hangul_rr_font
+
+    if new_family_name is not None and len(new_family_name) > LF_FACESIZE_LIMIT:
+        raise SystemExit(
+            f"[wing-font] Family name {new_family_name!r} is longer than "
+            f"{LF_FACESIZE_LIMIT} characters (Windows LF_FACESIZE).")
+    with step_timer("hangul-rr compose"):
+        output_font, anno_font, stats = build_hangul_rr_font(
+            base_font_file, anno_font_file,
+            base_scale=0.80 if base_scale is None else base_scale,
+            anno_scale=0.40 if anno_scale is None else anno_scale,
+            upper_y_offset_ratio=upper_y_offset_ratio,
+            base_axis_location=base_axis_location,
+            anno_axis_location=anno_axis_location, color=color)
+    print(f"[hangul-rr] {stats['syllables']:,} syllables, {stats['rules']} "
+          f"boundary rules, {stats['labels']:,} labels"
+          + (f" ({stats['colored']:,} coloured)" if color else ""))
+
+    if new_family_name:
+        set_family_name(output_font, new_family_name)
+    tag_wing_font_provenance(output_font)
+    tag_wing_font_version(output_font)
+    if font_version:
+        set_font_version(output_font, font_version)
+    if not keep_base_names:
+        apply_release_names(output_font, anno_font, **(release_names or {}))
+    anno_font.close()
+
+    # Labels sit above the em box: widen the clipping ascent (Word, Pages,
+    # Keynote clip at usWinAscent) unless the caller pinned or disabled it.
+    mode, explicit = _resolve_out_ascent(out_ascent)
+    if mode == "explicit":
+        top = explicit
+    elif mode == "auto":
+        top = max(output_font["hhea"].ascent,
+                  stats["label_top"] + AUTO_ASCENT_MARGIN)
+    else:
+        top = None
+    if top is not None:
+        output_font["hhea"].ascent = top
+        output_font["OS/2"].usWinAscent = top
+
+    # Same reason as main(): hb.repack can't pack the big chain-context +
+    # ligature GSUB and falls back noisily; the pure-Python serializer
+    # wraps overflowing lookups in Extension subtables instead.
+    from fontTools.ttLib.tables.otBase import USE_HARFBUZZ_REPACKER
+    output_font.cfg[USE_HARFBUZZ_REPACKER] = False
+    os.makedirs(os.path.dirname(str(output_prefix)) or ".", exist_ok=True)
+    with step_timer("TTF save"):
+        output_font.save(str(output_prefix) + ".ttf")
+    if not skip_woff:
+        output_font.flavor = "woff2"
+        with step_timer("WOFF2 save"):
+            output_font.save(str(output_prefix) + ".woff2")
+    output_font.close()
+
+
 def main(
     base_font_file,
     anno_font_file,
@@ -1231,7 +1297,21 @@ def main(
     keep_base_names=False,
     # "X.YYY" sets the font's own version; None keeps base version + Wing tag.
     font_version=None,
+    # --- Korean: context-aware Revised Romanization (no mapping) ---
+    # See hangul_rr_handler.py. Ignores mapping / IVS / DIY options.
+    hangul_rr=False,
+    hangul_rr_color=False,
 ):
+    if hangul_rr:
+        return _main_hangul_rr(
+            base_font_file, anno_font_file, output_prefix,
+            new_family_name=new_family_name, base_scale=base_scale,
+            anno_scale=anno_scale, upper_y_offset_ratio=upper_y_offset_ratio,
+            skip_woff=skip_woff, base_axis_location=base_axis_location,
+            anno_axis_location=anno_axis_location, out_ascent=out_ascent,
+            release_names=release_names, keep_base_names=keep_base_names,
+            font_version=font_version, color=hangul_rr_color,
+        )
     # First log line: the equivalent CLI command this invocation
     # corresponds to. Useful both for CLI users (round-tripping the
     # canonical flag forms) and for Pyodide / runner.py callers
@@ -2303,11 +2383,19 @@ def run(argv=None):
     parser.add_argument('-i', '--base-font-file', help="Base font in .ttf fomrat", required=True)
     parser.add_argument('-a', '--anno-font_file', help="Annotation font in .ttf fomrat", required=True)
     parser.add_argument('-o', '--output-prefix', help="Output prefix for .ttf and .woff file", required=True)
-    parser.add_argument('-m', '--mapping', help="CSV file for the mapping between base font and annotation font", required=True)
+    parser.add_argument('-m', '--mapping', help="CSV file for the mapping between base font and annotation font (not used with --hangul-rr)")
     parser.add_argument('-f', '--family-name', help="Replace with the new family name")
-    parser.add_argument('-y', '--upper_y_offset_ratio', type=float, default=0.8, help="Y offset in (percentage) for the upper string")
-    parser.add_argument('-bs', '--base-scale', type=float, default=0.75, help="The scaling factor for the base font")
-    parser.add_argument('-as', '--anno-scale', type=float, default=0.25, help="The scaling factor for the annotation glyphs, as a fraction of the output em (UPM-independent: same visual size regardless of the annotation font's unitsPerEm)")
+    parser.add_argument('-y', '--upper_y_offset_ratio', type=float, default=None, help="Y offset in (percentage) for the upper string (default 0.8; with --hangul-rr: auto, just above the Hangul)")
+    parser.add_argument('-bs', '--base-scale', type=float, default=None, help="The scaling factor for the base font (default 0.75; 0.80 with --hangul-rr)")
+    parser.add_argument('-as', '--anno-scale', type=float, default=None, help="The scaling factor for the annotation glyphs, as a fraction of the output em (UPM-independent: same visual size regardless of the annotation font's unitsPerEm) (default 0.25; 0.40 with --hangul-rr)")
+    hrr = parser.add_argument_group(
+        "Korean (Hangul) Revised Romanization",
+        "Rule-based, no mapping CSV: RR sound changes across syllable "
+        "boundaries (한국어 → han gu geo). See python/README.md.")
+    hrr.add_argument('--hangul-rr', action='store_true',
+                     help="Build Hangul (base font) with context-aware Revised Romanization labels (annotation font) above each syllable")
+    hrr.add_argument('--hangul-rr-color', action='store_true',
+                     help="With --hangul-rr: draw letters changed by a sound change in an accent colour (COLR, off by default)")
     parser.add_argument(
         '--cell-width',
         type=float,
@@ -2539,6 +2627,17 @@ def run(argv=None):
                 f"integer; got {options.out_ascent!r}"
             )
 
+    if not options.hangul_rr:
+        if not options.mapping:
+            parser.error("-m/--mapping is required (unless --hangul-rr)")
+        # Pre-existing defaults; None only means "unset" for --hangul-rr.
+        if options.base_scale is None:
+            options.base_scale = 0.75
+        if options.anno_scale is None:
+            options.anno_scale = 0.25
+        if options.upper_y_offset_ratio is None:
+            options.upper_y_offset_ratio = 0.8
+
     main(
         base_font_file = options.base_font_file,
         anno_font_file = options.anno_font_file,
@@ -2562,6 +2661,8 @@ def run(argv=None):
         mark_x_offset=options.mark_x_offset,
         keep_base_names=options.keep_base_names,
         font_version=options.font_version,
+        hangul_rr=options.hangul_rr,
+        hangul_rr_color=options.hangul_rr_color,
         release_names={k: getattr(options, k) for k in (
             "copyright_line", "vendor_id", "manufacturer", "designer",
             "vendor_url", "designer_url", "trademark", "postscript_name")},

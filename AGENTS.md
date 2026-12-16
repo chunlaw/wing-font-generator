@@ -15,6 +15,7 @@ Input: a **base font**, an **annotation font**, and a **mapping CSV**
 | `python/wingfont/fetch.py` | `wing-font fetch` — fonts from wing-font-hub, CSVs from `python/mappings/`; `--list` shows both. |
 | `python/mappings/` | Mapping CSVs (data, not shipped in the wheel). Format: `python/mappings/CONTRIBUTING-mappings.md`. |
 | `python/examples/hero/` | Smallest complete build: 8 characters, two tiny fonts, < 1 s. |
+| `python/wingfont/hangul_rr_handler.py` | `--hangul-rr`: Korean Revised Romanization from rules (no CSV). Separate label glyphs instead of baked readings — see `python/README.md` → Korean. |
 | `python/tests/` | pytest suite. `test_hero_example.py` is the end-to-end check. |
 | `python/wing-font.py` | Shim so `python wing-font.py …` (CI, `run.sh`, docs) still works. |
 | `web/` | React + Vite site; runs the same package in the browser via Pyodide. |
