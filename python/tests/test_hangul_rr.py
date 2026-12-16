@@ -1,6 +1,6 @@
 """Korean `--hangul-rr` mode (examples/hangul/README.md).
 
-Builds the 76-syllable example through the real CLI, shapes words with
+Builds the 82-syllable example through the real CLI, shapes words with
 HarfBuzz and checks every syllable's label against official Revised
 Romanization examples and against the reference rules in
 hangul_rr_handler.romanize_syllables (which the GSUB rules implement).
@@ -44,6 +44,8 @@ OFFICIAL = {
     "부산": "busan", "대한민국": "daehanminguk",
     "감사합니다": "gamsahamnida", "닭": "dak", "싫어": "sireo",
     "옷이": "osi", "꽃이": "kkochi", "부엌에": "bueoke", "밭이": "bachi",
+    "맞히다": "machida", "앉히다": "anchida",   # ㅈ/ㄵ + ㅎ aspiration
+    "붙여": "buchyeo", "닫혀": "dachyeo",       # palatalization before ㅕ
 }
 # Rules that depend on word boundaries or the lexicon: a font can't see
 # them, so these document the known gap (RR in the comment).
@@ -51,6 +53,9 @@ KNOWN_LIMITS = {
     "신문로": "sinmullo",    # lexical exception, RR sinmunno
     "학여울": "hagyeoul",    # ㄴ-insertion in compounds, RR hangnyeoul
     "알약": "aryak",         # ㄴ-insertion, RR allyak
+    # ㄱ/ㄷ/ㅂ + ㅎ keeps the h, RR's rule for nouns (묵호 Mukho, 집현전
+    # Jiphyeonjeon, both in OFFICIAL); verbs aspirate, RR japyeo.
+    "잡혀": "japhyeo",
 }
 
 
@@ -132,6 +137,43 @@ def test_coloured_letters(built):
     assert _shape_labels(built[1], "같이") == [("ga", 0, 0), ("chi", 2, 0)]
 
 
+def test_keeps_punctuation_and_jamo(built):
+    """Korean punctuation and compatibility jamo stay in the font (no label)."""
+    cmap = TTFont(built[0]).getBestCmap()
+    assert all(ord(c) in cmap for c in "“”‘’…·「」『』〈〉《》ㅋㅠ")
+    assert _shape_labels_or_none(built[0], "ㅋㅋ") is None
+
+
+def _shape_labels_or_none(font_path, text):
+    font, order = _shaper(font_path)
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    hb.shape(font, buf, {})
+    names = [order[i.codepoint] for i in buf.glyph_infos]
+    return [n for n in names if n.startswith("hrr.")] or None
+
+
 def test_mapping_still_required_without_hangul_rr(tmp_path):
     with pytest.raises(SystemExit):
         run(["-i", str(BASE), "-a", str(ANNO), "-o", str(tmp_path / "x")])
+
+
+@pytest.mark.parametrize("extra", [
+    ["-m", "x.csv"], ["--diy-annotations", "d.csv"], ["--invert"],
+    ["--anno-below"], ["-opt"], ["--cell-width", "1.2"],
+    ["--anno-spacing", "0.1"], ["--mark-x-offset", "0.1"],
+    ["--trigger-char", ""],
+])
+def test_hangul_rr_rejects_ignored_options(tmp_path, capsys, extra):
+    with pytest.raises(SystemExit):
+        run(["--hangul-rr", "-i", str(BASE), "-a", str(ANNO),
+             "-o", str(tmp_path / "x"), *extra])
+    assert "doesn't use" in capsys.readouterr().err
+
+
+def test_color_needs_hangul_rr(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        run(["--hangul-rr-color", "-i", str(BASE), "-a", str(ANNO),
+             "-m", "x.csv", "-o", str(tmp_path / "x")])
+    assert "needs --hangul-rr" in capsys.readouterr().err

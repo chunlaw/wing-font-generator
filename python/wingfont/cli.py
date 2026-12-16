@@ -2367,6 +2367,13 @@ def main(
     base_font.close()
     output_font.close()
 
+# run() options that only the mapping pipeline uses; --hangul-rr rejects them.
+_HANGUL_RR_IGNORED = {
+    "mapping", "anno_spacing", "cell_width", "invert", "anno_below",
+    "optimize", "trigger_char", "diy_annotations", "mark_x_offset",
+}
+
+
 def run(argv=None):
     """Console entry point (`wing-font ...`). `wing-font fetch ...` downloads
     fonts / mappings; anything else is a build (see main() for the Python API)."""
@@ -2627,7 +2634,18 @@ def run(argv=None):
                 f"integer; got {options.out_ascent!r}"
             )
 
-    if not options.hangul_rr:
+    if options.hangul_rr:
+        # The Korean path builds from rules: say so instead of silently
+        # ignoring options that only the mapping pipeline uses.
+        ignored = [a.option_strings[-1] for a in parser._actions
+                   if a.dest in _HANGUL_RR_IGNORED
+                   and getattr(options, a.dest) != a.default]
+        if ignored:
+            parser.error("--hangul-rr generates readings from rules and "
+                         "doesn't use: " + ", ".join(ignored))
+    else:
+        if options.hangul_rr_color:
+            parser.error("--hangul-rr-color needs --hangul-rr")
         if not options.mapping:
             parser.error("-m/--mapping is required (unless --hangul-rr)")
         # Pre-existing defaults; None only means "unset" for --hangul-rr.

@@ -79,11 +79,16 @@ and don't reuse a Reserved Font Name for a modified font.
 - **Readings are baked into the base glyphs** (one composite glyph per
   character+reading), not added as separate marks. This is deliberate: it
   keeps per-reading IVS working. Don't refactor toward mark attachment.
+  *Exception:* `--hangul-rr` (Korean) appends a separate zero-advance label
+  glyph per syllable, because context-aware RR would need 56,280 baked
+  glyphs, over the 65,535 cap. It has no IVS / DIY; keep it in
+  `hangul_rr_handler.py` and don't copy the approach into the CJK pipeline.
 - **GSUB lookups go under `ccmp`, not `calt`/`liga`.** Apple iWork drops
   `calt`/`liga` on CJK runs. Reasons are documented in
   `chain_context_handler.py` and `liga_handler.py`.
-- **No colour in annotations.** Reading corrections go through
-  `--diy-annotations` and the mapping CSVs.
+- **No colour in annotations** by default. Reading corrections go through
+  `--diy-annotations` and the mapping CSVs. (`--hangul-rr-color` is an
+  opt-in exception that colours letters changed by Korean sound changes.)
 - **CLI and web must stay identical.** `uharfbuzz==0.55.0` in
   `pyproject.toml`/`requirements.txt` must match the Pyodide wheel in
   `python/wheels/`. A new module in `wingfont/` must also be added to

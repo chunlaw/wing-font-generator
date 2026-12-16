@@ -86,7 +86,7 @@ python/
 ├── mappings/                   # CSVs that map char → romanization (data only; not in the wheel)
 ├── diy-mappings/               # `*.diy-annotation.csv` inventories for --diy-annotations
 ├── examples/hero/              # 8-character end-to-end example with tiny fonts
-├── examples/hangul/            # --hangul-rr example (76 Hangul syllables)
+├── examples/hangul/            # --hangul-rr example (82 Hangul syllables)
 ├── input_fonts/                # Source TTFs (Chiron, NotoSerif, NotoSansTC, …)
 │                               #   — populated by `python init_fonts.py`
 ├── init_fonts.py               # Fetch every source TTF the CI build needs
@@ -481,8 +481,8 @@ from ~100 pair rules in `hangul_rr_handler.py`:
 | Liaison | 한국어 | han · gu · geo |
 | Nasalization | 국물, 합니다 | gung · mul, ham · ni · da |
 | ㄹ assimilation | 신라, 독립 | sil · la, dong · nip |
-| ㅎ aspiration | 좋고 | jo · ko |
-| Palatalization | 같이, 굳히다 | ga · chi, gu · chi · da |
+| ㅎ aspiration | 좋고, 맞히다 | jo · ko, ma · chi · da |
+| Palatalization | 같이, 굳히다, 붙여 | ga · chi, gu · chi · da, bu · chyeo |
 
 `--hangul-rr-color` adds a COLR layer that draws exactly the rewritten
 letters (the "ng" and "n" in dong · nim) in an accent colour. It is off by
@@ -501,15 +501,23 @@ centred above it:
 3. **label**: ligatures `I V [F] →` one of ~3,400 label glyphs; 3-piece
    ligatures sit in their own lookup that runs first
 
-So IVS / DIY manual corrections don't apply in this mode. The base font's own
-GSUB/GPOS are dropped (precomposed syllables need none), which is why this
-path can compile its rules with feaLib. A full build is ~20 s; output ~790 KB
+So IVS / DIY manual corrections don't apply in this mode, and options that
+only the mapping pipeline uses (`-m`, `--diy-annotations`, `-opt`,
+`--cell-width`, `--invert`, …) are rejected with an error instead of being
+silently ignored. The output keeps the base font's Hangul syllables plus the
+punctuation and compatibility jamo Korean text uses (“ ” … · 「」 ㅋㅋ ㅠㅠ,
+without labels). The base font's own GSUB/GPOS are dropped (precomposed
+syllables need none), which is why this path can compile its rules with
+feaLib. A full build is ~20 s; output ~790 KB
 WOFF2 with colour.
 
-**Limits.** A font can't see word boundaries or the lexicon: ㄴ-insertion in
-compounds (학여울 shows ha · gyeo · ul, RR hangnyeoul), lexical exceptions
-(신문로, RR sinmunno) and RR's personal-name exception aren't applied.
-`tests/test_hangul_rr.py` checks 36 official RR examples, documents those
+**Limits.** A font can't see word boundaries, word classes or the lexicon:
+- ㄱ/ㄷ/ㅂ before ㅎ keeps the h, RR's rule for nouns (묵호 Mukho, 집현전
+  Jiphyeonjeon). Verbs aspirate in RR (잡혀 japyeo), but the font shows
+  jap · hyeo.
+- ㄴ-insertion in compounds (학여울 shows ha · gyeo · ul, RR hangnyeoul).
+- Lexical exceptions (신문로, RR sinmunno) and RR's personal-name exception.
+`tests/test_hangul_rr.py` checks 40 official RR examples, documents those
 limits, and compares the shaped labels with the reference rules.
 
 Wrap Korean at spaces (`word-break: keep-all` on the web): a line break

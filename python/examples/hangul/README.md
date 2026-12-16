@@ -1,6 +1,6 @@
 # Hangul example — Korean with Revised Romanization
 
-76 Hangul syllables with context-aware Revised Romanization (RR) above each
+82 Hangul syllables with context-aware Revised Romanization (RR) above each
 one, built in about a second. Unlike the CJK builds there is no mapping CSV:
 `--hangul-rr` generates RR from rules, including the sound changes across
 syllable boundaries.
@@ -26,7 +26,7 @@ the shaped labels against official RR examples and the reference rules.
 
 | File | What | Licence |
 | --- | --- | --- |
-| `NotoSansKR-hangul-subset.ttf` | Noto Sans KR, instanced at wght 400 and cut to the 76 syllables of the test words | SIL OFL 1.1 — `OFL-NotoSansKR.txt` |
+| `NotoSansKR-hangul-subset.ttf` | Noto Sans KR, instanced at wght 400 and cut to the 82 syllables of the test words plus some Korean punctuation and jamo | SIL OFL 1.1 — `OFL-NotoSansKR.txt` |
 | `NotoSans-hangul-subset.ttf` | Noto Sans, instanced at wght 400 / wdth 100 and cut to `a–z 0–9 space` | SIL OFL 1.1 — `OFL-NotoSans.txt` |
 
 Both fonts are subsets made with fontTools (see AGENTS.md → "Make a small

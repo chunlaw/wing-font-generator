@@ -60,6 +60,8 @@ VOWELS = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
 VOW_RR = ["a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae",
           "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i"]
 V_I = VOWELS.index("ㅣ")
+# Palatalization triggers: ㅣ, and ㅕ (from contracted 이어: 붙여 → buchyeo).
+PALATAL_VOWELS = (V_I, VOWELS.index("ㅕ"))
 
 FINALS = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ",
           "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ",
@@ -110,8 +112,9 @@ def pair(fin, ini, next_vowel):
         return "", i_rr
     coda = CODA[fin]
 
-    # Palatalization: ㄷ/ㅌ/ㄾ + 이 → ji / chi (해돋이, 같이); ㄷ + 히 → chi.
-    if next_vowel == V_I:
+    # Palatalization: ㄷ/ㅌ/ㄾ + 이/여 → j / ch (해돋이, 같이, 붙여);
+    # ㄷ + 히/혀 → ch (굳히다, 닫혀).
+    if next_vowel in PALATAL_VOWELS:
         if ini == "ㅇ" and fin in ("ㄷ", "ㅌ", "ㄾ"):
             return ("l" if fin == "ㄾ" else ""), ("j" if fin == "ㄷ" else "ch")
         if ini == "ㅎ" and fin == "ㄷ":
@@ -119,6 +122,14 @@ def pair(fin, ini, next_vowel):
 
     if ini == "ㅇ":
         return LIAISON[fin]
+
+    # ㅈ/ㄵ + ㅎ → ch (맞히다 machida, 앉히다 anchida). RR's "keep the h"
+    # exception covers only ㄱ/ㄷ/ㅂ before ㅎ in nouns, handled below by
+    # leaving those unchanged (묵호 Mukho, 집현전 Jiphyeonjeon). Verbs with
+    # ㄱ/ㄷ/ㅂ + ㅎ (잡혀, RR japyeo) are a known limit: a font can't tell
+    # nouns from verbs, and the noun form is the more common case.
+    if ini == "ㅎ" and fin in ("ㅈ", "ㄵ"):
+        return ("n" if fin == "ㄵ" else ""), "ch"
 
     # ㅎ-final aspiration: 좋고 joko, 놓다 nota, 않는 anneun.
     if fin in H_FINALS:
@@ -225,8 +236,10 @@ def build_hangul_rr_font(base_font_file, anno_font_file, base_scale=0.80,
     if "glyf" not in base:
         raise SystemExit("[hangul-rr] the base font must be TrueType (glyf)")
 
-    # Keep the Hangul syllables plus ASCII; drop the base's own layout tables
-    # (precomposed syllables need none, and feaLib below writes a fresh GSUB).
+    # Keep the Hangul syllables plus the punctuation and compatibility jamo
+    # Korean text uses (“ ” … · 「」 ㅋㅋ ㅠㅠ; these get no label); drop the
+    # base's own layout tables (precomposed syllables need none, and feaLib
+    # below writes a fresh GSUB).
     opts = Options()
     opts.layout_features = []
     opts.name_IDs = ["*"]
@@ -235,7 +248,11 @@ def build_hangul_rr_font(base_font_file, anno_font_file, base_scale=0.80,
     opts.drop_tables += ["GSUB", "GPOS", "GDEF", "BASE", "vhea", "vmtx",
                          "COLR", "CPAL", "gasp"]
     sub = Subsetter(opts)
-    sub.populate(unicodes=list(range(0x20, 0x7F)) + [0xA0]
+    sub.populate(unicodes=list(range(0x20, 0x7F)) + list(range(0xA0, 0x100))
+                 + list(range(0x2010, 0x2040))    # dashes, quotes, …, ‰, ※
+                 + list(range(0x3000, 0x3040))    # CJK punctuation 「」『』〈〉《》
+                 + list(range(0x3131, 0x318F))    # compatibility jamo ㄱ…ㅣ
+                 + list(range(0xFF01, 0xFF5F))    # fullwidth forms
                  + list(range(SBASE, SEND + 1)))
     sub.subset(base)
 
@@ -385,11 +402,12 @@ def build_hangul_rr_font(base_font_file, anno_font_file, base_scale=0.80,
             for x in fouts]
     fea += [f"lookup hrr_toI_{_tag(x)} {{ sub [{all_i}] by hrr.Io.{_tag(x)}; }} hrr_toI_{_tag(x)};"
             for x in iouts]
+    pal_vowels = "[" + " ".join(V[v] for v in PALATAL_VOWELS) + "]"
     fea.append("lookup hrr_boundary {")
     for f, i, fo, io, pal in rules:
         a = f"{F[f]}'" + (f" lookup hrr_toF_{_tag(fo)}" if fo is not None else "")
         b = f"{I[i]}'" + (f" lookup hrr_toI_{_tag(io)}" if io is not None else "")
-        fea.append(f"  sub {a} @HRR_SYL' {b}{' ' + V[V_I] if pal else ''};")
+        fea.append(f"  sub {a} @HRR_SYL' {b}{' ' + pal_vowels if pal else ''};")
     fea += ["} hrr_boundary;",
             "lookup hrr_label3 {", *ligs3, "} hrr_label3;",
             "lookup hrr_label2 {", *ligs2, "} hrr_label2;",
