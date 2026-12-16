@@ -364,6 +364,13 @@ export const BUILT_IN_MAPPINGS: BuiltInPreset[] = [
     group: "粵語拼音 (Cantonese romanization)",
   },
   {
+    key: "canto-yale-marks",
+    label: "耶魯・調符 (Yale, tone marks)",
+    url: "/wingfont/mappings/canto-yale-marks.csv",
+    filename: "canto-yale-marks.csv",
+    group: "粵語拼音 (Cantonese romanization)",
+  },
+  {
     key: "canto-lau",
     label: "劉錫祥 (Lau)",
     url: "/wingfont/mappings/canto-lau.csv",
@@ -801,6 +808,12 @@ export const BUILT_IN_DIY: BuiltInPreset[] = [
     label: "耶魯 (Yale) — 粵拼輸入 ｚａａ１ → ja1",
     url: "/wingfont/diy/canto-yale.diy-annotation.csv",
     filename: "cantonese/yale.diy-annotation.csv",
+  },
+  {
+    key: "canto-yale-marks",
+    label: "耶魯・調符 (Yale, tone marks) — 粵拼輸入 ｚａａ１ → jā",
+    url: "/wingfont/diy/canto-yale-marks.diy-annotation.csv",
+    filename: "cantonese/yale-marks.diy-annotation.csv",
   },
   {
     key: "canto-lau",

@@ -68,6 +68,7 @@ const MANIFEST = [
   // set of files.
   ["mappings/cantonese/canto-lshk.csv", "mappings/canto-lshk.csv"],
   ["mappings/cantonese/canto-yale.csv", "mappings/canto-yale.csv"],
+  ["mappings/cantonese/canto-yale-marks.csv", "mappings/canto-yale-marks.csv"],
   ["mappings/cantonese/canto-lau.csv", "mappings/canto-lau.csv"],
   ["mappings/cantonese/canto-wong.csv", "mappings/canto-wong.csv"],
   ["mappings/cantonese/canto-guangdong.csv", "mappings/canto-guangdong.csv"],
@@ -105,6 +106,7 @@ const MANIFEST = [
   // presets for --diy-annotations (type 字０ｚａａ１ → zaa1 over 字).
   ["diy-mappings/cantonese/lshk.diy-annotation.csv", "diy/lshk.diy-annotation.csv"],
   ["diy-mappings/cantonese/yale.diy-annotation.csv", "diy/canto-yale.diy-annotation.csv"],
+  ["diy-mappings/cantonese/yale-marks.diy-annotation.csv", "diy/canto-yale-marks.diy-annotation.csv"],
   ["diy-mappings/cantonese/lau.diy-annotation.csv", "diy/canto-lau.diy-annotation.csv"],
   ["diy-mappings/cantonese/wong.diy-annotation.csv", "diy/canto-wong.diy-annotation.csv"],
   ["diy-mappings/cantonese/guangdong.diy-annotation.csv", "diy/canto-guangdong.diy-annotation.csv"],

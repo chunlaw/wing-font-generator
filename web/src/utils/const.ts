@@ -391,6 +391,13 @@ export const AVAILABLE_FONTS: FontSet = {
         source: `url(${import.meta.env.VITE_FONT_URL}/WingSansYueYale.woff2) format('woff2')`,
         group: CANTO_GROUP_YALE,
       },
+      "WingSansYueYaleMarks": {
+        displayName: "Wing Sans Yue Yale Marks",
+        note: "耶魯拼音・調符",
+        name: "WingSansYueYaleMarks",
+        source: `url(${import.meta.env.VITE_FONT_URL}/WingSansYueYaleMarks.woff2) format('woff2')`,
+        group: CANTO_GROUP_YALE,
+      },
       "WingSansYueLau": {
         displayName: "Wing Sans Yue Lau",
         note: "劉錫祥",

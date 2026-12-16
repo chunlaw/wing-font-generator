@@ -43,7 +43,7 @@ The `releases/latest/download/` redirect always tracks the most recent `build-<s
 
 Coverage spans:
 
-- **Cantonese (廣東話)** — LSHK Jyutping (letters or tone marks), Yale, Lau, Wong, Guangdong, Chishima; cross-script transliteration into Thai, Katakana, Hangul, Urdu Nastaliq, Devanagari, Gurmukhi (Punjabi) and Baybayin, most with a toneless variant.
+- **Cantonese (廣東話)** — LSHK Jyutping (letters or tone marks), Yale (digits or tone marks), Lau, Wong, Guangdong, Chishima; cross-script transliteration into Thai, Katakana, Hangul, Urdu Nastaliq, Devanagari, Gurmukhi (Punjabi) and Baybayin, most with a toneless variant.
 - **Cangjie (倉頡)** — input codes as the annotation.
 - **Taiwanese / Southern Min (台語 / 河洛話)** — Tâi-lô (standard plus nine regional accents: Taipak, Sannkiap, Sintik, Taitiong, Lokkang, Tailam, Kohiong, Gilan, Manking), POJ, Bopomofo (TPS), Taiwanese Kana.
 - **Teochew / Min Nan (潮州話)** — Peng'im (GDPI), Pe̍h-ūe-jī.

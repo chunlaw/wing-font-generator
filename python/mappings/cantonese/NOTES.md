@@ -3,6 +3,9 @@
 **Romanization.** The primary scheme is **LSHK Jyutping** (`canto-lshk`), with
 alternate systems **Yale**, **Lau**, **Guangdong** and **Chishima**. Tone is a
 trailing digit (`hang4`); the `*-notone` files strip it for decorative use.
+`canto-yale-marks` is Yale with diacritics and the low-tone h (`hàhng`); it and
+its DIY list come from `gen_canto_yale_marks.py`, so rerun that after editing
+`canto-lshk.csv` or `lshk.diy-annotation.csv`.
 Beyond Latin, Cantonese readings are also **transliterated into other scripts**
 — Katakana, Hangul, Thai, Devanagari (Hindi), Gurmukhi (Punjabi), Urdu
 Nastaliq, and a Filipino spelling — so the same pronunciation can be annotated
