@@ -59,6 +59,7 @@ const MANIFEST = [
   ["wingfont/diy_handler.py", "diy_handler.py"], // DIY manual-annotation inventory (CSV A → PUA)
   ["wingfont/mark_input_handler.py", "mark_input_handler.py"], // DIY typed-romanization ligatures
   ["wingfont/mark_strip_handler.py", "mark_strip_handler.py"], // DIY base-strip chain sub + GDEF mark class
+  ["wingfont/hangul_rr_handler.py", "hangul_rr_handler.py"], // --hangul-rr (Korean RR, rule-based)
   ["wingfont/utils.py", "utils.py"],
   ["wingfont/runner.py", "runner.py"],
 
