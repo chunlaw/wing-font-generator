@@ -39,6 +39,26 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      # `yarn sync` copies python/input_fonts/*.ttf and fails on any missing
+      # file; the fonts aren't in git. Same steps and cache key as
+      # deploy-pages.yml.
+      - name: Setup Python (for init_fonts.py)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache input fonts
+        id: cache-input-fonts
+        uses: actions/cache@v4
+        with:
+          path: python/input_fonts
+          key: input-fonts-${{ hashFiles('python/init_fonts.py') }}
+
+      - name: Fetch input fonts (if cache miss)
+        if: steps.cache-input-fonts.outputs.cache-hit != 'true'
+        working-directory: python
+        run: python init_fonts.py
+
       # `yarn build` itself runs `yarn sync` first (see package.json), so
       # this single step also exercises sync-python.mjs and confirms it
       # successfully copies every file listed in its MANIFEST. If a
