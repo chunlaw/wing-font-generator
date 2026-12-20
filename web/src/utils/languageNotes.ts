@@ -19,6 +19,7 @@ export const NOTE_LANGUAGES: NoteLanguage[] = [
   { key: "teochew", native: "潮州話", en: "Teochew" },
   { key: "mandarin", native: "國語／普通話", en: "Mandarin" },
   { key: "japanese", native: "日本語", en: "Japanese" },
+  { key: "korean", native: "한국어", en: "Korean" },
   { key: "thai", native: "ภาษาไทย", en: "Thai" },
   { key: "hindi", native: "हिन्दी", en: "Hindi" },
   { key: "arabic", native: "العربية", en: "Arabic" },

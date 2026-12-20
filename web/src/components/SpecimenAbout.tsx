@@ -6,12 +6,12 @@ import { AVAILABLE_FONTS, FontOption, isListedFont } from "../utils/const";
 import FONT_FACTS from "../utils/fontFacts.generated.json";
 import { schemeIntro, schemeKey } from "../utils/schemeIntros";
 
-const MAPPINGS_URL =
-  "https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/";
+const PYTHON_URL =
+  "https://github.com/chunlaw/wing-font-generator/blob/main/python/";
 
 const facts: Record<
   string,
-  { base: string; annotation: string; mapping: string } | undefined
+  { base: string; annotation: string; mapping: string | null } | undefined
 > = FONT_FACTS;
 
 /** Crawlable per-font copy under the specimen editor: scheme intro, build facts, sibling styles. */
@@ -42,7 +42,14 @@ const SpecimenAbout = ({
     [t("specimen.about.annotation"), fact.annotation],
     [
       t("specimen.about.mapping"),
-      <Link href={MAPPINGS_URL + fact.mapping}>{fact.mapping}</Link>,
+      fact.mapping ? (
+        <Link href={`${PYTHON_URL}mappings/${fact.mapping}`}>{fact.mapping}</Link>
+      ) : (
+        // Korean RR is generated from rules, not a CSV.
+        <Link href={`${PYTHON_URL}wingfont/hangul_rr_handler.py`}>
+          hangul_rr_handler.py
+        </Link>
+      ),
     ],
     [t("specimen.about.license"), "SIL Open Font License 1.1"],
   ];

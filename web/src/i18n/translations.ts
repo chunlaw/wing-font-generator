@@ -509,7 +509,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
     "ack.fonts.notosansjp":
       "片仮名標注用字體（變數字重）。SIL Open Font License 1.1。",
     "ack.fonts.notosanskr":
-      "諺文（한글）標注用字體（變數字重）。SIL Open Font License 1.1。",
+      "韓文字體嘅字身，亦係諺文（한글）標注用字體（變數字重）。SIL Open Font License 1.1。",
     "ack.fonts.chironsung":
       "繁體中文宋體底字，內含 Regular 同 Italic。SIL Open Font License 1.1。",
     "ack.fonts.chironhei":
@@ -566,7 +566,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
     "home.faq.q5": "想自行指定某個字的讀音，怎樣做？",
     "home.faq.a5": "有兩種方法。\n\n1. **揀選其他讀音**：在字後加數字，例如「行２」顯示第二個讀音，「行０」不顯示讀音。在 Word 要用全形數字。\n2. **自訂讀音**：在字後打全形「０」，再打全形拼音，例如「行０ｚａａ１」會在「行」顯示 zaa1。此功能適用於支援自訂標注的中文字體，例如粵拼、拼音、注音和台羅。\n\n發現讀音錯誤，亦歡迎在 GitHub 回報。",
     "home.faq.q6": "支援哪些語言和拼音方案？",
-    "home.faq.a6": "目前有 {fonts} 款字體，涵蓋 {languages} 種語言：廣東話（粵拼、耶魯、劉錫祥、黃錫凌、廣州話拼音、千島、倉頡及空耳）、臺語（台羅、白話字、方音符號、台灣語假名）、潮州話、國語／普通話（拼音、注音）、日文、泰文、阿拉伯文、印地文和因紐特文。亦可用生成器自製其他方案。",
+    "home.faq.a6": "目前有 {fonts} 款字體，涵蓋 {languages} 種語言：廣東話（粵拼、耶魯、劉錫祥、黃錫凌、廣州話拼音、千島、倉頡及空耳）、臺語（台羅、白話字、方音符號、台灣語假名）、潮州話、國語／普通話（拼音、注音）、日文、韓文、泰文、阿拉伯文、印地文和因紐特文。亦可用生成器自製其他方案。",
     "home.hero.sampleCaption":
       "上面是純 UTF-8 文字，標注由 Wing Font 即時渲染。",
     "home.hero.cta.generate": "自製你的字體",
@@ -693,7 +693,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
       "若我能說萬國的方言，但時間有限 —— 一齊參與，一齊為語言為文字努力，社會一定會更好。開源亦讓設計師可以用自己鍾意的字體合成屬於自己的版本：很多字體本身有版權，我們無辦法拎來合成畀大家用，但你可以自己搞，開開心心。同一套生成流水線亦以 [Python 命令列工具](https://github.com/chunlaw/wing-font-generator/tree/main/python#readme) 形式發佈，方便批量生成、整合自己嘅工作流，或者喺完全離線環境下運行。",
     "about.dialects.title": "唔止廣東話",
     "about.dialects.body":
-      "Wing Font 由廣東話開始，而家已經支援臺語、潮州話、國語／普通話，仲有日文振假名、泰文、阿拉伯文、印地文同因紐特文。每種語言都可以揀唔同嘅標注方案，例如臺語有台羅、白話字同各地腔口。全部字體可以喺字體陳列館睇到，亦可以喺製作頁揀一個方案，自己整一套。歡迎更多語言加入。",
+      "Wing Font 由廣東話開始，而家已經支援臺語、潮州話、國語／普通話，仲有日文振假名、韓文、泰文、阿拉伯文、印地文同因紐特文。每種語言都可以揀唔同嘅標注方案，例如臺語有台羅、白話字同各地腔口。全部字體可以喺字體陳列館睇到，亦可以喺製作頁揀一個方案，自己整一套。歡迎更多語言加入。",
     "about.contribute.title": "一齊參與",
     "about.contribute.intro":
       "Wing Font 永遠不會完美，亦永遠歡迎更多人手。下面係幾條最缺人嘅路。",
@@ -970,7 +970,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
     "ack.fonts.notosansjp":
       "Annotation font for the Cantonese-katakana mapping (variable weight). SIL Open Font License 1.1.",
     "ack.fonts.notosanskr":
-      "Annotation font for the Cantonese-Hangul mapping (variable weight). SIL Open Font License 1.1.",
+      "Base font of the Korean font, and annotation font for the Cantonese-Hangul mapping (variable weight). SIL Open Font License 1.1.",
     "ack.fonts.chironsung":
       "Traditional-Chinese serif (Sung) base font; ships in Regular and Italic. SIL Open Font License 1.1.",
     "ack.fonts.chironhei":
@@ -1031,7 +1031,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
     "home.faq.q5": "How do I override the reading of a character?",
     "home.faq.a5": "There are two ways.\n\n1. **Pick another reading**: add a number after the character. For example, 行２ shows its second reading and 行０ shows no reading. In Word, use full-width digits.\n2. **Write your own reading**: after the character, type a full-width ０ and then the full-width romanization. For example, 行０ｚａａ１ shows zaa1 over 行. This works in Chinese fonts with custom-annotation support, such as Jyutping, Pinyin, Zhuyin and Tâi-lô.\n\nIf you find a wrong reading, please report it on GitHub.",
     "home.faq.q6": "Which languages and romanization schemes are supported?",
-    "home.faq.a6": "There are currently {fonts} fonts covering {languages} languages: Cantonese (Jyutping, Yale, Sidney Lau, Wong Shik-ling, Guangzhou romanization, Chishima, Cangjie and sound-spelling in other scripts), Taiwanese (Tâi-lô, POJ, Taiwanese Phonetic Symbols, Taiwanese kana), Teochew, Mandarin (Pinyin, Zhuyin), Japanese, Thai, Arabic, Hindi and Inuktitut. You can also make your own scheme with the generator.",
+    "home.faq.a6": "There are currently {fonts} fonts covering {languages} languages: Cantonese (Jyutping, Yale, Sidney Lau, Wong Shik-ling, Guangzhou romanization, Chishima, Cangjie and sound-spelling in other scripts), Taiwanese (Tâi-lô, POJ, Taiwanese Phonetic Symbols, Taiwanese kana), Teochew, Mandarin (Pinyin, Zhuyin), Japanese, Korean, Thai, Arabic, Hindi and Inuktitut. You can also make your own scheme with the generator.",
     "home.hero.sampleCaption":
       "Plain UTF-8 text above, rendered by Wing Font itself.",
     "home.hero.cta.generate": "Generate your own font",
@@ -1158,7 +1158,7 @@ export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
       "If I were to speak in all the tongues of men, time would still be finite — but together we can push language and writing forward. Open source also lets designers compose annotated variants of their own typefaces. Many fonts are under restrictive licences and we can't redistribute the derived output ourselves; but a designer with their own font and the source code can build their version and ship it themselves. To that end, the same generation pipeline also ships as a [Python command-line tool](https://github.com/chunlaw/wing-font-generator/tree/main/python#readme) — handy for batch jobs, integrating into your own workflow, or running fully offline.",
     "about.dialects.title": "Beyond Cantonese",
     "about.dialects.body":
-      "Wing Font began with Cantonese. It now also covers Taiwanese, Teochew and Mandarin, plus Japanese furigana, Thai, Arabic, Hindi and Inuktitut, each with a choice of annotation schemes — Taiwanese, for example, has Tâi-lô, POJ and several regional accents. Browse them all in the showcase, or pick a scheme on the generator page and build your own. More languages are always welcome.",
+      "Wing Font began with Cantonese. It now also covers Taiwanese, Teochew and Mandarin, plus Japanese furigana, Korean, Thai, Arabic, Hindi and Inuktitut, each with a choice of annotation schemes — Taiwanese, for example, has Tâi-lô, POJ and several regional accents. Browse them all in the showcase, or pick a scheme on the generator page and build your own. More languages are always welcome.",
     "about.contribute.title": "Get involved",
     "about.contribute.intro":
       "Wing Font is never finished. These are the gaps where new hands help the most.",

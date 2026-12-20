@@ -396,6 +396,8 @@ const Specimen = () => {
             letterSpacing: `${typoSettings.letterSpacingEm}em`,
             lineHeight: 2.3,
             textWrap: "wrap" as const,
+            // A line break inside a Korean word also breaks the sound change.
+            wordBreak: dialectKey === "korean" ? "keep-all" : undefined,
             opacity: previewOpacity,
             transition: `opacity ${PREVIEW_OPACITY_TRANSITION_MS}ms ease-in-out`,
             // Hide the native resize handle (bottom-right corner).

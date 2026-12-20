@@ -88,6 +88,14 @@ const SCHEME_INTROS: Record<string, { zh: string; en: string }> = {
     zh: "振假名係日文喺漢字旁邊標讀音嘅做法，呢隻字體標漢字嘅音讀同訓讀。",
     en: "Furigana are the small kana Japanese prints beside kanji to show their reading; this font annotates both on'yomi and kun'yomi readings.",
   },
+  KoreanRR: {
+    zh: "文化觀光部 2000 年式羅馬字（Revised Romanization，RR）係南韓官方嘅韓文羅馬字，2000 年公布，路牌同地名都用佢。呢隻字體按前後音節嘅音變標音，例如 독립 標 dong nip，唔係逐個字母照轉。",
+    en: "Revised Romanization (RR) is South Korea's official romanization of Korean, published in 2000 and used on road signs and for place names. This font follows the sound changes between syllables, so 독립 reads dong nip rather than a letter-by-letter conversion.",
+  },
+  KoreanRRColor: {
+    zh: "文化觀光部 2000 年式羅馬字（Revised Romanization，RR），係南韓官方嘅韓文羅馬字。讀音按前後音節嘅音變標，因音變而改咗嘅字母會用橙色標出，例如 독립（dong nip）嘅 ng 同 n。唔支援彩色字體嘅軟件會顯示返單色。",
+    en: "Revised Romanization (RR), South Korea's official romanization of Korean. Readings follow the sound changes between syllables, and the letters a sound change rewrote are drawn in orange, such as the ng and n in 독립 (dong nip). Apps without colour-font support show them in a single colour.",
+  },
   HindiRoman: {
     zh: "天城文印地文配 ISO 15919 羅馬字轉寫。ISO 15919 係南亞文字轉寫嘅國際標準。",
     en: "Devanagari Hindi with ISO 15919 romanization, the international standard for transliterating South Asian scripts.",
@@ -131,6 +139,8 @@ const SCHEME_INTROS_JA: Record<string, string> = {
   TeochewPengim: "潮州話拼音方案（潮拼）は 1960 年に広東省の教育当局が発表した表記法です。",
   TeochewPUJ: "潮州白話字（PUJ）は、19 世紀の宣教師が潮州語のために考案したローマ字表記です。",
   JapaneseFurigana: "ふりがなは漢字の読みを示す小さな仮名です。このフォントは漢字の音読みと訓読みの両方を表示します。",
+  KoreanRR: "文化観光部 2000 年式（Revised Romanization、RR）は、2000 年に告示された韓国の公式ローマ字表記法で、道路標識や地名に使われています。このフォントは音節間の音変化に従って読みを示すので、독립 は文字どおりの転写ではなく dong nip と表示されます。",
+  KoreanRRColor: "韓国の公式ローマ字表記法である文化観光部 2000 年式（Revised Romanization、RR）です。音節間の音変化に従って読みを示し、音変化で変わった文字をオレンジ色で表示します（例：독립 dong nip の ng と n）。カラーフォントに対応していないアプリでは単色で表示されます。",
   HindiRoman: "デーヴァナーガリー文字のヒンディー語に、南アジアの文字の翻字の国際標準 ISO 15919 によるローマ字を付けています。",
   ArabicDIN31635: "アラビア文字に、ドイツ規格協会が定めたアラビア文字の翻字規格 DIN 31635 によるローマ字を付けています。",
 };
@@ -140,6 +150,7 @@ const SCHEME_JA: Record<string, string> = {
   Guangdong: "広州式", Chishima: "千島式", Cangjie: "倉頡",
   Pinyin: "ピンイン", Zhuyin: "注音符号", Tailo: "台羅", POJ: "白話字", TPS: "方音符号",
   Kana: "台湾語仮名", Pengim: "潮拼", PUJ: "潮州白話字", Furigana: "ふりがな",
+  RR: "文化観光部 2000 年式",
 };
 
 // Every 泛粵大典 location font shares one intro (names are per place, not per scheme).
@@ -159,12 +170,13 @@ export function schemeIntro(fontName: string, lang: "zh" | "en" | "ja"): string 
   return SCHEME_INTROS[match][lang];
 }
 
-const LANGUAGE_PREFIX = /^(Yue|Taigi|Guoyu|Putonghua|Teochew|Japanese|Thai|Hindi|Arabic|Inuktitut)/;
+const LANGUAGE_PREFIX = /^(Yue|Taigi|Guoyu|Putonghua|Teochew|Japanese|Korean|Thai|Hindi|Arabic|Inuktitut)/;
 const SCHEME_EN: Record<string, string> = {
   Jyutping: "Jyutping", Yale: "Yale", Lau: "Sidney Lau", Wong: "Wong Shik-ling",
   Guangdong: "Guangzhou Romanization", Chishima: "Chishima", Cangjie: "Cangjie",
   Pinyin: "Pinyin", Zhuyin: "Zhuyin", Tailo: "Tâi-lô", POJ: "POJ", TPS: "TPS",
   Kana: "Taiwanese Kana", Pengim: "Peng'im", PUJ: "PUJ", Furigana: "Furigana",
+  RR: "Revised Romanization",
 };
 
 /** English scheme name for search titles ("WingHandTaigiTailoTaipak" -> "Tâi-lô"), if it is a named scheme. */

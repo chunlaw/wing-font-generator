@@ -30,7 +30,8 @@ export function fontLabel(file) {
   return stem.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
-/** { name: { base, annotation, mapping } } for every `- { name: …, args: "…" }` matrix line. */
+/** { name: { base, annotation, mapping } } for every `- { name: …, args: "…" }` matrix line.
+ *  mapping is null for --hangul-rr fonts, whose readings come from rules. */
 export function parseMatrix(yml) {
   const facts = {};
   for (const line of yml.split("\n")) {
@@ -40,11 +41,12 @@ export function parseMatrix(yml) {
     for (const f of m[2].matchAll(/(?:^|\s)-([iam]) (?:'([^']+)'|(\S+))/g)) {
       flags[f[1]] = f[2] ?? f[3];
     }
-    if (!flags.i || !flags.a || !flags.m) continue;
+    if (!flags.i || !flags.a) continue;
+    if (!flags.m && !m[2].includes("--hangul-rr")) continue;
     facts[m[1]] = {
       base: fontLabel(flags.i),
       annotation: fontLabel(flags.a),
-      mapping: flags.m.replace(/^mappings\//, ""),
+      mapping: flags.m?.replace(/^mappings\//, "") ?? null,
     };
   }
   return facts;

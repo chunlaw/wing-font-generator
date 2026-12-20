@@ -189,6 +189,21 @@ export const TEMPLATES_BY_DIALECT: Record<string, string[]> = {
     "図書館で一冊の本を借りる",
     "山の上から海と空を眺める",
   ],
+  // Korean — Hangul with Revised Romanization (WingSansKoreanRR). Lines
+  // show the sound changes (합니다 ham-ni-da, 종로 jong-no) and avoid the
+  // cases a font can't know (ㄴ-insertion, ㄱ/ㄷ/ㅂ + ㅎ in verbs).
+  korean: [
+    "안녕하세요",
+    "감사합니다",
+    "만나서 반갑습니다",
+    "한국어를 공부합니다",
+    "독립문에서 같이 만나요",
+    "국물이 정말 맛있어요",
+    "설날에 떡국을 먹습니다",
+    "종로에서 왕십리까지",
+    "천 리 길도 한 걸음부터",
+    "가는 말이 고와야 오는 말이 곱다",
+  ],
   // Thai — Thai words annotated with the TCAHK romanization (thai-ink),
   // rendered with the WingSansThaiPaiboon font where the
   // Latin annotation sits BELOW the baseline (`--anno-below`) so it
@@ -1119,6 +1134,30 @@ export const AVAILABLE_FONTS: FontSet = {
         note: "仮名・音訓読み",
         name: "WingHandJapaneseFurigana",
         source: `url(${import.meta.env.VITE_FONT_URL}/WingHandJapaneseFurigana.woff2) format('woff2')`,
+      },
+    },
+  },
+  // Korean — Hangul with rule-based Revised Romanization above each
+  // syllable (--hangul-rr, no mapping CSV). Not to be confused with the
+  // Cantonese "Yue Hangul" fonts, where Hangul is the annotation.
+  korean: {
+    lang: {
+      zh: "韓文",
+      en: "Korean",
+      ja: "韓国語",
+    },
+    fonts: {
+      "WingSansKoreanRR": {
+        displayName: "Wing Sans Korean RR",
+        note: "RR 羅馬字",
+        name: "WingSansKoreanRR",
+        source: `url(${import.meta.env.VITE_FONT_URL}/WingSansKoreanRR.woff2) format('woff2')`,
+      },
+      "WingSansKoreanRRColor": {
+        displayName: "Wing Sans Korean RR Color",
+        note: "RR 羅馬字・音變變色",
+        name: "WingSansKoreanRRColor",
+        source: `url(${import.meta.env.VITE_FONT_URL}/WingSansKoreanRRColor.woff2) format('woff2')`,
       },
     },
   },

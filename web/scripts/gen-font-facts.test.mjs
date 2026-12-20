@@ -18,3 +18,10 @@ test("matrix lines yield base, annotation and mapping", () => {
     WingSerifYueYale: { base: "Chiron Sung HK", annotation: "Noto Sans", mapping: "cantonese/canto-yale.csv" },
   });
 });
+
+test("rule-based --hangul-rr lines have no mapping", () => {
+  const yml = `          - { name: WingSansKoreanRR, family: "Wing Sans Korean RR", args: "--hangul-rr -i input_fonts/NotoSansKR-VariableFont_wght.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' -as 0.41" }`;
+  assert.deepEqual(parseMatrix(yml), {
+    WingSansKoreanRR: { base: "Noto Sans KR", annotation: "Noto Sans", mapping: null },
+  });
+});

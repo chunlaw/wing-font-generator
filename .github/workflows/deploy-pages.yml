@@ -456,6 +456,14 @@ jobs:
           # under Chrome's decode limit (a 31k build was rejected).
           # -as 0.42 -bs 0.70: same sizing as Arabic/Hindi/Thai above.
           - { name: WingSansInuktitutRoman, family: "Wing Sans Inuktitut Roman", args: "-opt --anno-below -i input_fonts/NotoSansCanadianAboriginal-VariableFont_wght.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -m mappings/inuktitut/inuktitut-hansard.csv -as 0.42 -bs 0.70" }
+          # Korean — Hangul with Revised Romanization above, generated from
+          # rules (--hangul-rr), so no -m / -opt / --cell-width. Readings
+          # follow the sound changes between syllables (독립문 dong-nim-mun).
+          # Label height is automatic; same condensed Noto Sans and sizes as
+          # the Latin romanizations above.
+          - { name: WingSansKoreanRR, family: "Wing Sans Korean RR", args: "--hangul-rr -i input_fonts/NotoSansKR-VariableFont_wght.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -as 0.41 -bs 0.70" }
+          # Same, with the letters a sound change rewrote in an accent colour (COLR).
+          - { name: WingSansKoreanRRColor, family: "Wing Sans Korean RR Color", args: "--hangul-rr --hangul-rr-color -i input_fonts/NotoSansKR-VariableFont_wght.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -as 0.41 -bs 0.70" }
           - { name: WingHandTaigiPOJ, family: "Wing Hand Taigi POJ", args: "-opt -i input_fonts/XiaolaiSC-Regular.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -m mappings/taiwanese/taigi-poj-toned.csv -as 0.38 -bs 0.70 -y 0.67" }
           - { name: WingHandTeochewPengim, family: "Wing Hand Teochew Pengim", args: "-opt -i input_fonts/XiaolaiSC-Regular.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -m mappings/teochew/teochew-gdpi.csv -as 0.38 -bs 0.70 -y 0.67" }
           - { name: WingHandTeochewPUJ, family: "Wing Hand Teochew PUJ", args: "-opt -i input_fonts/XiaolaiSC-Regular.ttf -a 'input_fonts/NotoSans-VariableFont_wdth,wght.ttf' --anno-axis wdth=75 -m mappings/teochew/teochew-duffus.csv -as 0.38 -bs 0.70 -y 0.67" }

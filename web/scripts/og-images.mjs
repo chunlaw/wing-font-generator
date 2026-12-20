@@ -67,6 +67,7 @@ const OG_SAMPLES = {
   "mandarin-cn": "天行健，君子以自强不息",
   japanese: "精力善用　自他共榮",
   thai: "น้ำนิ่งไหลลึก",
+  korean: "천 리 길도 한 걸음부터",
   // arabic: "",
   // hindi: "",
   // inuktitut: "",

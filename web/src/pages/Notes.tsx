@@ -32,6 +32,7 @@ import taiwanese from "../notes/taiwanese.md?raw";
 import teochew from "../notes/teochew.md?raw";
 import mandarin from "../notes/mandarin.md?raw";
 import japanese from "../notes/japanese.md?raw";
+import korean from "../notes/korean.md?raw";
 import thai from "../notes/thai.md?raw";
 import hindi from "../notes/hindi.md?raw";
 import arabic from "../notes/arabic.md?raw";
@@ -43,6 +44,7 @@ const MARKDOWN: Record<string, string> = {
   teochew,
   mandarin,
   japanese,
+  korean,
   thai,
   hindi,
   arabic,
