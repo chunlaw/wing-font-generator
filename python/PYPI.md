@@ -2,7 +2,7 @@
 
 Build OpenType fonts that show each character's pronunciation **above the
 character itself** — Cantonese Jyutping, Mandarin Pinyin, Taiwanese Tâi-lô,
-Japanese furigana and more. The reading is part of the glyph, so it works in
+Japanese furigana, Korean Revised Romanization and more. The reading is part of the glyph, so it works in
 plain text anywhere a font works (Word, Pages, Canva, browsers). No `<ruby>`
 markup.
 
@@ -24,7 +24,7 @@ no fonts and no mapping data. You download those once with `wing-font fetch`.
 | --- | --- | --- |
 | Base font (`-i`) | The font for the characters, e.g. Noto Sans HK | your own `.ttf`, or `wing-font fetch <font file>` |
 | Annotation font (`-a`) | The font for the readings, e.g. Noto Sans (Latin) | your own `.ttf`, or `wing-font fetch <font file>` |
-| Mapping (`-m`) | CSV of `character,reading`, e.g. `行,hang4` | your own CSV, or `wing-font fetch <path>.csv` |
+| Mapping (`-m`) | CSV of `character,reading`, e.g. `行,hang4`. Not needed for Korean (`--hangul-rr`) | your own CSV, or `wing-font fetch <path>.csv` |
 | DIY annotations (`--diy-annotations`, optional) | CSV of readings a user can type after any character to override the mapping, e.g. `ｚａａ１,zaa1` | your own CSV, or `wing-font fetch <path>.diy-annotation.csv` |
 
 ## `wing-font fetch` — when and how
@@ -83,6 +83,23 @@ Pick an annotation font that covers every letter and mark in your readings.
 The full format, and how to add a new script, is in the repo:
 [CONTRIBUTING-mappings.md](https://github.com/chunlaw/wing-font-generator/blob/main/python/mappings/CONTRIBUTING-mappings.md)
 and [AGENTS.md](https://github.com/chunlaw/wing-font-generator/blob/main/AGENTS.md).
+
+## Korean: no mapping needed
+
+`--hangul-rr` puts the Revised Romanization above each Hangul syllable,
+generated from rules, following the sound changes between syllables
+(독립문 → dong · nim · mun). Add `--hangul-rr-color` to draw the letters a
+sound change rewrote in an accent colour.
+
+```sh
+wing-font fetch NotoSansKR-VariableFont_wght.ttf 'NotoSans-VariableFont_wdth,wght.ttf'
+wing-font --hangul-rr \
+  -i NotoSansKR-VariableFont_wght.ttf -a 'NotoSans-VariableFont_wdth,wght.ttf' \
+  -o out/WingSansKoreanRR -f "Wing Sans Korean RR"
+```
+
+Rules and limits (compound words, verbs with ㄱ/ㄷ/ㅂ + ㅎ, irregular words):
+[python/README.md → Korean](https://github.com/chunlaw/wing-font-generator/blob/main/python/README.md#korean-hangul--revised-romanization----hangul-rr).
 
 ## From Python
 
