@@ -35,12 +35,12 @@ These CSVs are adaptations and are shared under the same licence.
 | 肇慶 | `jyutdict-zhaoqing.csv` | 杋糖 | 2026-08-18（Release #3） | 3766 |
 | 南寧 | `jyutdict-nanning.csv` | @tim | 2026-07-11（Release #3） | 11415 |
 | 梧州扶典 | `jyutdict-wuzhou-fudian.csv` | 晋州永世 | Release #1 | 4941 |
-| 陸川馬坡 | `jyutdict-luchuan-mapo.csv` | 於兔 | 2026-07-04（Release #3） | 4281 |
+| 陸川馬坡 | `jyutdict-luchuan-mapo.csv` | 於兔 | 2026-12-23（Release #4） | 4282 |
 | 容縣 | `jyutdict-rongxian.csv` | MyokcanzFaensoiq, PYT | 2026-07-11（Release #3） | 10982 |
 | 貴港貴城 | `jyutdict-guigang-guicheng.csv` | @貴糖菠蘿、《貴港話同音字彙》 | Release #1 | 5218 |
-| 遂溪草潭 | `jyutdict-suixi-caotan.csv` | 州 | 2026-12-04（Release #4） | 4745 |
-| 遂溪遂城 | `jyutdict-suixi-suicheng.csv` | Sềng-jĩ@蒙斯特裡諾 | 2026-12-14（Release #8） | 10757 |
-| 湛江赤坎 | `jyutdict-zhanjiang-chikan.csv` | Sềng-jĩ@蒙斯特裡諾 | 2026-12-13（Release #5） | 5714 |
+| 遂溪草潭 | `jyutdict-suixi-caotan.csv` | 州 | 2026-12-26（Release #5） | 4726 |
+| 遂溪遂城 | `jyutdict-suixi-suicheng.csv` | Sềng-jĩ@蒙斯特裡諾 | 2026-12-26（Release #11） | 10764 |
+| 湛江赤坎 | `jyutdict-zhanjiang-chikan.csv` | Sềng-jĩ@蒙斯特裡諾 | 2026-12-24（Release #6） | 5712 |
 | 高州 | `jyutdict-gaozhou.csv` | @一优法师 | 2026-07-08（Release #3） | 4866 |
 | 高州石鼓 | `jyutdict-gaozhou-shigu.csv` | @一优法师 | 2026-07-08（Release #3） | 4871 |
 | 陽春合水 | `jyutdict-yangchun-heshui.csv` | @不羁 | 2026-12-04（Release #2） | 4838 |
